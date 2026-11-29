@@ -1315,6 +1315,25 @@ body.menu-open nav {
   color: #003743;
 }
 
+/* Lodret centrering af tidslinje-slides: kun desktop og tablet */
+@media (min-width: 769px) {
+  .slide {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .slide-grid {
+    width: 100%;
+    margin-block: auto; /* centrerer korte slides, lader lange slides scrolle fra toppen */
+  }
+
+  /* Valgfrit: billedet flugter med den centrerede tekst */
+  .slide-grid > div > a > img,
+  .slide-grid > div > img {
+    margin-top: 0;
+  }
+}
+
 
 /* ==========================================================================
    11. FUN FACTS (ACCORDION SEKTION)
@@ -1760,6 +1779,7 @@ footer.footer::before {
     width: 4rem; 
     height: 4rem; 
   }
+  
 }
 </style>
 </head>
@@ -1882,6 +1902,7 @@ footer.footer::before {
 
 
     <div class="project-filters" role="toolbar" aria-label="Filtrér projekter">
+      <button class="filter-btn" data-filter="favoritter">Jonas' favoritter</button>
       <button class="filter-btn" data-filter="video">Video</button>
       <button class="filter-btn" data-filter="sociale-medier">Sociale medier</button>
       <button class="filter-btn" data-filter="grafisk-design">Grafisk design</button>
@@ -1898,7 +1919,7 @@ footer.footer::before {
     <!-- Hvert projekt er klikbart og åbner et modalvindue -->
 
     <!-- Projekt 45 -->
-      <div class="project-item" data-modal="modal45">
+      <div class="project-item" data-modal="modal45" data-favorite>
         <img src="images/projekt45/thumbnail.webp" loading="lazy" width="1920" height="1080" alt="Ny reklamefilm for Kjerulff Bilhus i Slagelse" title="Ny reklamefilm for Kjerulff Bilhus i Slagelse.">
         <h3>Ny reklamefilm for Kjerulff Bilhus i Slagelse</h3>
         <h4>Se den i en biograf nær dig.</h4>
@@ -1908,16 +1929,16 @@ footer.footer::before {
       </div>
 
        <!-- Projekt 44 -->
-      <div class="project-item" data-modal="modal44">
+      <div class="project-item" data-modal="modal44" data-favorite>
         <img src="images/projekt44/thumbnail.webp" loading="lazy" width="1920" height="1080" alt="Kampvideo - TMS Ringsted mod Aalborg Håndbold" title="TMS Ringsted - Midt- og Vestjyllands sportslige fyrtårn.">
         <h3>Ny promotionsvideo til TMS Ringsted</h3>
-        <h4>Betoro Herreligaens flotteste kampvideo...
+        <h4>Betoro Herreligaens flotteste kampvideo...</h4>
         <p>Video</p>
         <p>SoMe</p>
       </div> 
     
     <!-- Projekt 41 -->
-      <div class="project-item" data-modal="modal41">
+      <div class="project-item" data-modal="modal41" data-favorite>
         <img src="images/projekt41/thumbnail.webp" loading="lazy" width="1920" height="1080" alt="Nyt website til IT-virksomheden Velata IT" title="Velata ITs nye website byder på floating elements, full width hero sektioner og lækkert design.">
         <h3>Nyt digitalt fundament for Velata IT</h3>
         <h4>Website til IT-drift, support og Microsoft 365.</h4>
@@ -1926,7 +1947,7 @@ footer.footer::before {
       </div>
 
       <!-- Projekt 40 -->
-      <div class="project-item" data-modal="modal40">
+      <div class="project-item" data-modal="modal40" data-favorite>
         <img src="images/projekt40/thumbnail.webp" loading="lazy" width="1920" height="1080" alt="Morgenbusinessmøde ved Erhvervsnetværket Vestsjælland" title="Kom med når Erhvervsnetværket Vestsjælland byder til Morgenbusinessmøde">
         <h3>Morgenbusinessmøder ved ENVS</h3>
         <h4>Highlightvideoer fra ENVS' netværksmøder.</h4>
@@ -1936,7 +1957,7 @@ footer.footer::before {
       </div>
 
    <!-- Projekt 43 -->
-      <div class="project-item" data-modal="modal43">
+      <div class="project-item" data-modal="modal43" data-favorite>
         <img src="images/projekt43/thumbnail.webp" loading="lazy" width="1920" height="1080" alt="Netværksmøde ved TMS Ringsteds erhvervsnetværk 'Bagholdet' - afholdt i SJF's lokaler i Ringsted" title="Netværksmøde ved TMS Ringsteds erhvervsnetværk 'Bagholdet' - afholdt i SJF's lokaler i Ringsted.">
         <h3>Netværksmøde ved TMS Ringsted</h3>
         <h4>Netværksmøde ved TMS Ringsteds erhvervsnetværk 'Bagholdet' - afholdt i SJF's lokaler i Ringsted.</h4>
@@ -1945,7 +1966,7 @@ footer.footer::before {
       </div>
 
      <!-- Projekt 42 -->
-      <div class="project-item" data-modal="modal42">
+      <div class="project-item" data-modal="modal42" data-favorite>
         <img src="images/projekt42/thumbnail.webp" loading="lazy" width="1920" height="1080" alt="Virksomhedsbesøg ved VVS-firmaet Urhøj på Vestsjælland" title="Rekrutteringsvideo i Urhøj VVS-firma.">
         <h3>Virksomhedsbesøg ved Urhøj</h3>
         <h4>VVS-udstyr og droneflyvning på Vestsjælland.</h4>
@@ -1954,7 +1975,7 @@ footer.footer::before {
       </div>
       
       <!-- Projekt 38 -->
-      <div class="project-item" data-modal="modal38">
+      <div class="project-item" data-modal="modal38" data-favorite>
         <img src="images/projekt38/thumbnail.webp" loading="lazy" width="1920" height="1080" alt="En episk fortælling om et Open-by-Night-event" title="En episk fortælling om et Open-by-Night-event.">
         <h3>Sct Michaels Nat - promovideo</h3>
         <h4>En episk fortælling om et Open-by-Night-event.</h4>
@@ -1963,7 +1984,7 @@ footer.footer::before {
       </div>
 
       <!-- Projekt 23 -->
-      <div class="project-item" data-modal="modal23">
+      <div class="project-item" data-modal="modal23" data-favorite>
         <img src="images/projekt23/thumbnail.webp" loading="lazy" width="1920" height="1080" alt="Grafisk materiale til lipLid" title="liplid er den ny standard til to-go koppen.">
         <h3>LIPLID</h3>
         <h4>Liplid er et nyt miljøvenligt låg til to go-kaffe og sodavandsbægre.</h4>
@@ -1975,7 +1996,7 @@ footer.footer::before {
       </div>
 
       <!-- Projekt 33 -->
-      <div class="project-item" data-modal="modal33">
+      <div class="project-item" data-modal="modal33" data-favorite>
         <img src="images/projekt33/thumbnail.webp" loading="lazy" width="1920" height="1080" alt="HECHT:RIGAS" title="Nyt website til HECHT:RIGAS">
         <h3>Hecht:Rigas Advokatanparkselskab</h3>
         <h4>Udvikling af nyt website til HECHT:RIGAS.</h4>
@@ -2862,9 +2883,9 @@ footer.footer::before {
           <div class="slide-grid">
             <div>
               <h3><img src="images/Tidslinje/lubi.webp" loading="lazy" width="2510" height="2510" alt="LUBI"/>Ny titel</h3>
-              <p>2026 blev året hvor jeg fik ny titel som Marketingansvarlig hos LUBI. En anerkendelse jeg er stolt af, hvor jeg til dagligt arbejder sammen med tre andre friske marketingkollegaer, hver med deres spidskompetencer. Derudover har jeg to gange årligt praktikforløb med studerende fra profesionshøjskoler og erhvervsakademier.</p>
+              <p>2026 blev året hvor jeg fik ny titel som Marketingansvarlig hos LUBI. En anerkendelse jeg er stolt af, hvor jeg til dagligt arbejder sammen med tre andre friske marketingkollegaer, hver med deres spidskompetencer. Derudover har jeg to gange årligt ansvaret for praktikforløb med studerende fra profesionshøjskoler og erhvervsakademier.</p>
               <h3><img src="images/Tidslinje/lubi.webp" loading="lazy" width="2510" height="2510" alt="LUBI"/>Erhvervsnetværk</h3>
-              <p>Hvad er et erhvervsnetværk? Godt spørgsmål, for det er jeg også ved at finde ud af. I foråret og sommeren 2026 er blevet medlem af ny ikke ét, men to erhvervsnetværk - nemlig Erhvervsnetværket Vestsjælland, samt TMS Ringsteds 'Bagholdet'. Fælles for begge netværk er at jeg har været med til at danne partnerskab, hvor vi hjælper dem med at promovere sig selv gennem videoproduktion fra netværksmøder, samt udvikling af deres hjemmesider.</p>
+              <p>Hvad er et erhvervsnetværk? Godt spørgsmål, for det er jeg også ved at finde ud af. I foråret og sommeren 2026 er jeg blevet medlem af ikke ét, men to erhvervsnetværk - nemlig Erhvervsnetværket Vestsjælland, samt TMS Ringsteds 'Bagholdet'. Fælles for begge netværk er at jeg har været med til at fastsætte rammerne for partnerskabet, hvor vi hjælper dem med at promovere sig selv gennem videoproduktion fra netværksmøder, samt udvikling af deres hjemmesider.</p>
             </div>
             <div>
               <a href="https://www.envs.dk" target="_blank" rel="noopener noreferrer"><img src="images/Tidslinje/erhvervsnetværk.webp" loading="lazy" width="2000" height="2000" alt="Erhvervsnetværk"></a>
@@ -3039,7 +3060,7 @@ footer.footer::before {
           <div class="slide-grid">
             <div>
               <h3>Skuespiller i filmen 'Lysvågen'</h3>
-              <p>Bevares, kun en lille rolle, men et stort øjeblik for unge Jonas. Vil du se mit skuespiltalent? Så kan du se den lige <a href="https://filmcentralen.dk/grundskolen/film/lysvaagen" target="_blank" rel="noopener noreferrer">her</a> med UNI login.</p>
+              <p>Bevares, kun en lille rolle, men et stort øjeblik for unge Jonas. Vil du se mit skuespiltalent? Så kan du se den lige <a href="https://filmstriben.dk/film/9000000240/lysvagen" target="_blank" rel="noopener noreferrer">her</a> med dit bibliotekslogin.</p>
             </div>
             <div>
               <img src="images/Tidslinje/lysvaagen.webp" loading="lazy" width="1427" height="688" alt="Lysvågen">
@@ -3111,23 +3132,44 @@ footer.footer::before {
 
     <div class="accordion">
       <div class="accordion-item">
-        <button class="accordion-header">Landingssider opsat</button>
+        <button class="accordion-header">Mest brugte genvej i Premiere Pro?</button>
+        <div class="accordion-content">
+          <p>CMD+K - når ting skal klippes midtover</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">Hvor mange landingssider har jeg opsat?</button>
         <div class="accordion-content">
           <p>Mere end 100.</p>
         </div>
       </div>
 
       <div class="accordion-item">
-        <button class="accordion-header">Penge brugt på annoncer</button>
+        <button class="accordion-header">Penge brugt på annoncer?</button>
         <div class="accordion-content">
           <p>I hvert fald 250.000 kr.</p>
         </div>
       </div>
 
       <div class="accordion-item">
-        <button class="accordion-header">Blod og plasma doneret</button>
+        <button class="accordion-header">Antal flyvetimer som dronepilot?</button>
         <div class="accordion-content">
-          <p>37.080 ml.</p>
+          <p>Mindst 50 timer i dansk blæsevejr - helt uden nødlandinger.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-header">Blod og plasma doneret som bloddonor</button>
+        <div class="accordion-content">
+          <p>57.600 ml.</p>
+        </div>
+      </div>
+
+       <div class="accordion-item">
+        <button class="accordion-header">Hvor mange gange har jeg sagt "har du prøvet at genstarte?" til en kollega?</button>
+        <div class="accordion-content">
+          <p>Nok til at det burde have sin egen titel.</p>
         </div>
       </div>
 
@@ -3141,19 +3183,14 @@ footer.footer::before {
       <div class="accordion-item">
         <button class="accordion-header">Kopper kaffe drukket</button>
         <div class="accordion-content">
-          <p>Jeg drikker ikke kaffe mere.</p>
+          <p>2 om dagen - favoritten lige nu er Cappuccino.</p>
         </div>
       </div>
 
       <div class="accordion-item">
-        <button class="accordion-header">Mest virale opslag på SoMe?</button>
+        <button class="accordion-header">Hvad lærte jeg som skuespiller i filmen Lysvågen i 2009?</button>
         <div class="accordion-content">
-          <p>En konkurrencevideo, hvor man kunne vinde 2 biografbilletter.</p><br>
-          <p>346.000 visninger og en samlet visningstid på 17 dage.</p><br>
-          <p>1700 reaktioner og 1400 kommentarer.</p><br>
-          <p>100 % organisk.</p>
-          <iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2FLUBIJOB%2Fvideos%2F1009701424670231%2F&show_text=false&width=380&t=0" width="190" height="238" title="Facebook Video" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe>
-
+          <p>At man skal huske sine replikker. Alle to.</p>
         </div>
       </div>
 
@@ -3525,48 +3562,65 @@ footer.footer::before {
   window.addEventListener('load', () => updateSlider(currentIndex));
   window.addEventListener('resize', () => updateSlider(currentIndex));
 
-  // --- FILTER SYSTEM TIL PROJEKTER ---
-  const slugFor = text => {
-    if(!text) return null;
-    const t = text.trim().toLowerCase();
-    if(/video/.test(t)) return 'video';
-    if(/sociale|so.?me|social/.test(t)) return 'sociale-medier';
-    if(/grafisk/.test(t)) return 'grafisk-design';
-    if(/motion|motions|motion graphics|motiongraphics/.test(t)) return 'motions-graphics';
-    if(/^ux$/.test(t)) return 'ux';
-    if(/web|website|webudvikling/.test(t)) return 'webudvikling';
-    if(/lyd/.test(t)) return 'lyd';
-    if(/print|plakat|flyer|visitkort/.test(t)) return 'print';
-    return null;
-  };
+// --- FILTER SYSTEM TIL PROJEKTER ---
+const DEFAULT_FILTER = 'favoritter';
+let currentFilter = null;
 
-  const projects = Array.from(document.querySelectorAll('.project-item'));
+const slugFor = text => {
+  if (!text) return null;
+  const t = text.trim().toLowerCase();
+  if (/video/.test(t)) return 'video';
+  if (/sociale|so.?me|social/.test(t)) return 'sociale-medier';
+  if (/grafisk/.test(t)) return 'grafisk-design';
+  if (/motion|motions|motion graphics|motiongraphics/.test(t)) return 'motions-graphics';
+  if (/^ux$/.test(t)) return 'ux';
+  if (/web|website|webudvikling/.test(t)) return 'webudvikling';
+  if (/lyd/.test(t)) return 'lyd';
+  if (/print|plakat|flyer|visitkort/.test(t)) return 'print';
+  return null;
+};
+
+const projects = Array.from(document.querySelectorAll('.project-item'));
+projects.forEach(p => {
+  const tags = Array.from(p.querySelectorAll('p'))
+    .map(el => slugFor(el.textContent || ''))
+    .filter(Boolean);
+  if (p.hasAttribute('data-favorite')) tags.push('favoritter');
+  p.dataset.categories = Array.from(new Set(tags)).join(' ');
+});
+
+const buttons = Array.from(document.querySelectorAll('.project-filters .filter-btn'));
+
+function setFilter(slug) {
+  currentFilter = slug;
+
+  buttons.forEach(b => {
+    const isActive = b.dataset.filter === slug;
+    b.classList.toggle('active', isActive);
+    b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
+
   projects.forEach(p => {
-    const tags = Array.from(p.querySelectorAll('p')).map(el => el.textContent || '').map(slugFor).filter(Boolean);
-    p.dataset.categories = Array.from(new Set(tags)).join(' ');
+    const cats = (p.dataset.categories || '').split(' ').filter(Boolean);
+    const visible = slug === 'all' || cats.includes(slug);
+    p.style.display = visible ? '' : 'none';
   });
+}
 
-  const buttons = Array.from(document.querySelectorAll('.project-filters .filter-btn'));
-  const clearActive = () => buttons.forEach(b => b.classList.remove('active'));
-  const showAll = () => projects.forEach(p => p.style.display = '');
-
-  function applyFilter(slug){
-    if(!slug){ showAll(); return; }
-    projects.forEach(p => {
-      const cats = (p.dataset.categories || '').split(' ').filter(Boolean);
-      p.style.display = cats.includes(slug) ? '' : 'none';
-    });
-  }
-
-  buttons.forEach(btn => {
-    btn.addEventListener('click', function(){
-      const slug = this.dataset.filter;
-      clearActive();
-      this.classList.add('active'); // Sætter også 'active' på "Vis alle" nu
-      if(slug === 'all'){ showAll(); return; }
-      applyFilter(slug);
-    });
+buttons.forEach(btn => {
+  btn.addEventListener('click', function () {
+    const slug = this.dataset.filter;
+    // Klik på det aktive filter = nulstil til favoritter
+    if (slug === currentFilter && slug !== DEFAULT_FILTER) {
+      setFilter(DEFAULT_FILTER);
+    } else {
+      setFilter(slug);
+    }
   });
+});
+
+// Startvisning: kun favoritter
+setFilter(DEFAULT_FILTER);
 
   // --- INTERSECTION OBSERVER ANIMATIONER H2 fade in animation---
   const headingObserver = new IntersectionObserver((entries) => {
