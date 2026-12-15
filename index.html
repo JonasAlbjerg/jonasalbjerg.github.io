@@ -195,11 +195,6 @@ button {
   100% { transform: translateY(0) scale(1); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero { animation: none; }
-  #hero-title { animation-delay: 0ms; }
-}
-
 @keyframes scroll-marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
@@ -210,35 +205,45 @@ button {
   animation: rotate 16s linear infinite;
 }
 
-/* 1. Aktiver 3D-rummet i højre kolonne */
-.hero-right {
+/* 1. Aktiver 3D-rummet i venstre kolonne, hvor billedet flipper ind */
+.hero-left {
   perspective: 1000px;
 }
 
-/* 2. Selve overskriften */
-#hero-title {
-  display: inline-block;
+/* 2. Billedet får flip-animationen, som før sad på H1'eren */
+.hero img {
   transform-style: preserve-3d;
   backface-visibility: visible;
-  position: relative;
-  
+
   /* Animationen: Kører i 2.2 sekunder med en fed "fjedrende" kurve */
   animation: chaoticFlipAndSnap 2.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
   animation-delay: 1050ms;
 }
 
-/* 3. Et lille lysglimt når teksten klikker på plads (valgfrit) */
-#hero-title::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
-  transform: skewX(-30deg);
-  pointer-events: none;
-  animation: flashOnSnap 2.2s ease-out both;
+/* 3. Tekst og knap fader blødt ind nedefra, når containeren er færdig
+      med at ekspandere (1.5s), med lille forskydning mellem elementerne */
+#hero-title {
+  display: inline-block;
+  animation: heroFadeInUp 700ms cubic-bezier(.22, 1, .36, 1) 1500ms backwards;
+}
+
+#hero-subtitle {
+  animation: heroFadeInUp 700ms cubic-bezier(.22, 1, .36, 1) 1620ms backwards;
+}
+
+.hero-button {
+  animation: heroFadeInUp 700ms cubic-bezier(.22, 1, .36, 1) 1740ms backwards;
+}
+
+@keyframes heroFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ==========================================
@@ -251,7 +256,6 @@ button {
     /* STARTER VENDT PÅ HOVEDET (180deg), helt oppe i hjørnet, skævvreddet og roteret i 3D */
     transform: translate3d(-180px, -250px, 500px) rotateX(180deg) rotateY(-210deg) rotateZ(65deg) skew(30deg, 15deg) scale(0.3);
     filter: blur(12px);
-    text-shadow: -20px 20px 0 rgba(255, 0, 100, 0.8);
   }
 
   35% {
@@ -266,40 +270,22 @@ button {
     /* PISKER RUNDT! Vender sig lige akkurat om på retsiden, men OVERSHOOTER og står skævt til den anden side */
     transform: translate3d(-30px, -15px, 30px) rotateX(-20deg) rotateY(25deg) rotateZ(18deg) skew(10deg, 5deg) scale(0.95);
     filter: blur(0);
-    text-shadow: 10px -10px 0 rgba(0, 255, 200, 0.5);
   }
 
   82% {
     /* Fjeder-reaktion: Retter sig op, men svinger lige -6 grader over modsat side */
     transform: translate3d(8px, 0, 0) rotateX(8deg) rotateY(-8deg) rotateZ(-6deg) skew(-3deg, 0deg);
-    text-shadow: -2px 2px 0 rgba(255, 0, 100, 0.3);
   }
 
   92% {
     /* Sidste mikro-justering */
     transform: translate3d(-2px, 0, 0) rotateZ(2deg);
-    text-shadow: none;
   }
 
   100% {
     opacity: 1;
     /* LANDER VANDRET */
     transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg) scale(1);
-  }
-}
-
-/* Lysglimt der stryger henover teksten i det sekund, den slår knuden op og lander */
-@keyframes flashOnSnap {
-  0%, 65% {
-    opacity: 0;
-    left: -100%;
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    left: 200%;
   }
 }
 
@@ -568,6 +554,17 @@ nav.nav-hidden {
 .hero-button:hover {
   transform: skew(3deg, 5deg);
   color: #ff8c00;
+}
+
+/* Ingen indgangsanimationer ved reduceret bevægelse */
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .hero img,
+  #hero-title,
+  #hero-subtitle,
+  .hero-button {
+    animation: none;
+  }
 }
 
 
