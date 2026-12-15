@@ -188,13 +188,6 @@ button {
    2. GLOBALE ANIMATIONER (KEYFRAMES)
    ========================================================================== */
 
-/*hero img rotation*/ 
-@keyframes rotateScale {
-  0%   { transform: rotate(0deg) scale(1.2); }
-  50%  { transform: rotate(180deg) scale(1); }
-  100% { transform: rotate(360deg) scale(1.2); }
-}
-
 /* Hero indgangsanimation: slider op og ekspanderer til fuld størrelse */
 @keyframes heroEntrance {
   0%   { transform: translateY(135%) scale(.2); }
@@ -214,10 +207,6 @@ button {
 }
 
 /* Animations-klasser */
-.rotate-scale {
-  animation: rotateScale 8s ease-in-out infinite;
-}
-
 .rotate {
   animation: rotate 16s linear infinite;
 }
@@ -1826,7 +1815,7 @@ footer.footer::before {
   <!-- Hero-banner sektion med to kolonner -->
   <section id="hero" class="hero">
     <div class="hero-left">
-      <img src="images/hero/jonas_hero.webp" alt="Hero billede" title="Jonas byder dig velkommen" class="rotate-scale" loading="eager" width="1080" height="1261" fetchpriority="high">
+      <img src="images/hero/jonas_hero.webp" alt="Hero billede" title="Jonas byder dig velkommen" loading="eager" width="1080" height="1261" fetchpriority="high">
     </div>
     <div class="hero-right">
       <h1 id="hero-title">JONAS ALBJERG</h1>
