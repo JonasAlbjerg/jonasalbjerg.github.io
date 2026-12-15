@@ -195,6 +195,18 @@ button {
   100% { transform: rotate(360deg) scale(1.2); }
 }
 
+/* Hero indgangsanimation: slider op og ekspanderer til fuld størrelse */
+@keyframes heroEntrance {
+  0%   { transform: translateY(108%) scale(.88, .94); }
+  58%  { transform: translateY(0) scale(.955, .975); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero { animation: none; }
+  #hero-title { animation-delay: 0ms; }
+}
+
 @keyframes scroll-marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
@@ -223,6 +235,7 @@ button {
   
   /* Animationen: Kører i 2.2 sekunder med en fed "fjedrende" kurve */
   animation: chaoticFlipAndSnap 2.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  animation-delay: 550ms;
 }
 
 /* 3. Et lille lysglimt når teksten klikker på plads (valgfrit) */
@@ -509,6 +522,9 @@ body.menu-open nav {
   margin-right: 2rem;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 6px 20px rgba(0, 0, 0, 0.19);
   overflow: hidden;
+  animation: heroEntrance 1150ms cubic-bezier(.22, 1, .36, 1) both;
+  transform-origin: 50% 100%;
+  will-change: transform;
 }
 
 .hero h2 {
