@@ -187,11 +187,14 @@ button {
    2. GLOBALE ANIMATIONER (KEYFRAMES)
    ========================================================================== */
 
-/* Hero indgangsanimation: slider op og ekspanderer til fuld størrelse */
+/* Hero indgangsanimation: slider op i 20%, ekspanderer til 100%,
+   dykker blødt til 95% og glider med ease-out tilbage til 100% */
 @keyframes heroEntrance {
-  0%   { transform: translateY(135%) scale(.2); }
-  42%  { transform: translateY(0) scale(.2); }
-  52%  { transform: translateY(0) scale(.2); }
+  0%   { transform: translateY(135%) scale(.2); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  35%  { transform: translateY(0) scale(.2); }
+  43%  { transform: translateY(0) scale(.2); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  72%  { transform: translateY(0) scale(1); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  84%  { transform: translateY(0) scale(.95); animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
   100% { transform: translateY(0) scale(1); }
 }
 
@@ -217,22 +220,22 @@ button {
 
   /* Animationen: Kører i 2.2 sekunder med en fed "fjedrende" kurve */
   animation: chaoticFlipAndSnap 2.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
-  animation-delay: 1050ms;
+  animation-delay: 1250ms;
 }
 
 /* 3. Tekst og knap fader blødt ind nedefra, når containeren er færdig
-      med at ekspandere (1.5s), med lille forskydning mellem elementerne */
+      med at ekspandere (1.8s), med lille forskydning mellem elementerne */
 #hero-title {
   display: inline-block;
-  animation: heroFadeInUp 700ms cubic-bezier(.22, 1, .36, 1) 1500ms backwards;
+  animation: heroFadeInUp 700ms cubic-bezier(.22, 1, .36, 1) 1800ms backwards;
 }
 
 #hero-subtitle {
-  animation: heroFadeInUp 700ms cubic-bezier(.22, 1, .36, 1) 1620ms backwards;
+  animation: heroFadeInUp 700ms cubic-bezier(.22, 1, .36, 1) 1920ms backwards;
 }
 
 .hero-button {
-  animation: heroFadeInUp 700ms cubic-bezier(.22, 1, .36, 1) 1740ms backwards;
+  animation: heroFadeInUp 700ms cubic-bezier(.22, 1, .36, 1) 2040ms backwards;
 }
 
 @keyframes heroFadeInUp {
@@ -511,7 +514,7 @@ nav.nav-hidden {
   margin-right: 2rem;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 6px 20px rgba(0, 0, 0, 0.19);
   overflow: hidden;
-  animation: heroEntrance 1500ms cubic-bezier(.22, 1, .36, 1) both;
+  animation: heroEntrance 1800ms both;
   transform-origin: 50% 50%;
   will-change: transform;
 }
