@@ -326,30 +326,6 @@ h2.fade-in-up {
   }
 }
 
-/*card animation*/
-.project-item {
-  animation: projectReveal linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 90%;
-}
-@keyframes projectReveal {
-  from {
-    opacity: 0;
-    transform: perspective(1600px) rotateY(35deg) rotateX(25deg) translateY(150px) scale(0.5);
-    filter: blur(10px);
-  }
-
-  50% {
-    transform: perspective(1600px) rotateY(-5deg) scale(1.05);
-  }
-
-  to {
-    opacity: 1;
-    transform: perspective(1600px) rotateY(0) rotateX(0) translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-
 /* ==========================================================================
    3. MARQUEE EFFEKT (RULLENDE TEKST)
    ========================================================================== */
@@ -877,38 +853,23 @@ nav.nav-hidden {
   padding-right: 1rem;
 }
 
-/*card animation*/
-.project-item {
-  animation: projectReveal linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 30%;
-}
-@keyframes projectReveal {
-  from {
-    opacity: 0;
-    transform: perspective(1600px) rotateY(35deg) rotateX(25deg) translateY(150px) scale(0.5);
-    filter: blur(10px);
-  }
-
-  50% {
-    transform: perspective(1600px) rotateY(-5deg) scale(1.05);
-  }
-
-  to {
-    opacity: 1;
-    transform: perspective(1600px) rotateY(0) rotateX(0) translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-
 /*card design*/
 .project-item {
   min-width: 0;
   background: linear-gradient(to bottom, #fff, #eaeaea);
   padding: 0.5rem;
   border-radius: 0.5rem;
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition: background 0.15s ease;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  /* Bøjning ved viewportens bund styres fra JavaScript (scroll) */
+  transform-origin: 50% 88%;
+  will-change: transform, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-item {
+    transition: none;
+  }
 }
 
 .project-item img {
@@ -3721,6 +3682,59 @@ setFilter(DEFAULT_FILTER);
      if (section) sectionObserver.observe(section);
    });
  }
+
+ // --- BØJNING PÅ PROJEKTKORT VED VIEWPORTENS BUND ---
+ // Inspireret af zwetschke.de: kortene flammer ud og strækkes en smule,
+ // mens de er i de nederste 20% af viewporten, og retter sig ud, når
+ // de er helt inde. Ingen bøjning på vej ud i toppen.
+ (() => {
+   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+   let rafId = null;
+
+   function updateBend() {
+     rafId = null;
+     const viewportHeight = window.innerHeight;
+     const zone = viewportHeight * 0.20;
+     const bendStart = viewportHeight - zone;
+
+     projects.forEach(card => {
+       if (card.style.display === 'none') {
+         card.style.transform = '';
+         card.style.filter = '';
+         card.style.borderRadius = '';
+         return;
+       }
+       const rect = card.getBoundingClientRect();
+       let progress = 0;
+       if (rect.top < viewportHeight && rect.bottom > bendStart) {
+         progress = Math.max(0, Math.min(1, (rect.bottom - bendStart) / zone));
+       }
+       if (progress <= 0.001) {
+         card.style.transform = '';
+         card.style.filter = '';
+         card.style.borderRadius = '';
+       } else {
+         const rotateX = (progress * 15).toFixed(2);
+         const scaleX = (1 + progress * 0.055).toFixed(4);
+         const scaleY = (1 + progress * 0.035).toFixed(4);
+         card.style.transform = `perspective(650px) rotateX(${rotateX}deg) scale(${scaleX}, ${scaleY})`;
+         card.style.filter = `blur(${(progress * 0.9).toFixed(2)}px)`;
+         const bottomRadius = (8 + progress * 30).toFixed(1);
+         card.style.borderRadius = `0.5rem 0.5rem ${bottomRadius}px ${bottomRadius}px`;
+       }
+     });
+   }
+
+   function requestBend() {
+     if (!rafId) rafId = requestAnimationFrame(updateBend);
+   }
+
+   window.addEventListener('scroll', requestBend, { passive: true });
+   window.addEventListener('resize', requestBend);
+   buttons.forEach(btn => btn.addEventListener('click', () => setTimeout(requestBend, 60)));
+   requestBend();
+ })();
 
 });
   </script>
