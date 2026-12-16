@@ -903,25 +903,30 @@ nav.nav-hidden {
 
 /*card design*/
 .project-item {
+  position: relative;
   min-width: 0;
   background: linear-gradient(to bottom, #fff, #eaeaea);
   padding: 0.5rem;
   border-radius: 0.5rem;
   transition: transform 0.15s ease, background 0.15s ease;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  transform-style: preserve-3d;
 }
 
 .project-item img {
   border-radius: 0.5rem;
+  transform: translateZ(28px);
 }
 
 .project-item h3 {
   margin-top: 1rem;
   text-transform: uppercase;
+  transform: translateZ(20px);
 }
 
 .project-item h4 {
   font-weight: 500;
+  transform: translateZ(16px);
 }
 
 .project-item p {
@@ -931,15 +936,60 @@ nav.nav-hidden {
   border-radius: 0.3rem;
   padding: 0.4rem;
   font-size: 0.5rem;
+  transform: translateZ(14px);
 }
 
-.project-item:hover {
-  background: linear-gradient(to bottom, #ff6f00, #ff8c00);
-  transform: skew(1deg, 1deg);
-  font-family: "Special Gothic Expanded One", sans-serif;
-  font-weight: 900;
-  font-style: italic;
-  color: #fff;
+/* Lysglimt der følger musen (desktop) eller scroll-positionen (mobil) */
+.project-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 55%);
+  transition: opacity 0.2s ease;
+}
+
+.project-item.tilt-active {
+  box-shadow: 0 14px 28px 0 rgba(0, 0, 0, 0.28), 0 18px 40px 0 rgba(0, 0, 0, 0.22);
+}
+
+.project-item.tilt-active::after {
+  opacity: 1;
+}
+
+.project-item.scroll-tilt::after {
+  opacity: 0.35;
+}
+
+/* Når reveal-animationen er spillet færdig, ejer tilt-effekten transformen */
+.project-item.tilt-ready {
+  animation: none;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-item:hover {
+    background: linear-gradient(to bottom, #ff6f00, #ff8c00);
+    font-family: "Special Gothic Expanded One", sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-item {
+    animation: none;
+    transition: none;
+  }
+  .project-item img,
+  .project-item h3,
+  .project-item h4,
+  .project-item p {
+    transform: none;
+  }
 }
 
 
@@ -3721,6 +3771,91 @@ setFilter(DEFAULT_FILTER);
      if (section) sectionObserver.observe(section);
    });
  }
+
+ // --- 3D TILT PÅ PROJEKTKORT ---
+ // Desktop: kortet vipper efter musen. Mobil/tablet: kortene vipper
+ // subtilt efter deres position i viewporten, mens man scroller.
+ (() => {
+   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+   if (reduceMotion.matches) return;
+
+   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+   const MAX_TILT = 9;        // grader ved mus (desktop)
+   const MAX_SCROLL_TILT = 6; // grader ved scroll (mobil/tablet)
+   let requestScrollTilt = () => {};
+
+   // Slå reveal-animationen fra, når kortet er kommet ind, så tilt
+   // kan overtage transformen (animationen ville ellers overtrumfe den).
+   if ('IntersectionObserver' in window) {
+     const revealObserver = new IntersectionObserver((entries) => {
+       entries.forEach(entry => {
+         if (entry.isIntersecting) {
+           entry.target.classList.add('tilt-ready');
+           revealObserver.unobserve(entry.target);
+           if (!finePointer) requestScrollTilt();
+         }
+       });
+     }, { rootMargin: '0px 0px -30% 0px', threshold: 0 });
+     projects.forEach(card => revealObserver.observe(card));
+   } else {
+     projects.forEach(card => card.classList.add('tilt-ready'));
+   }
+
+   if (finePointer) {
+     projects.forEach(card => {
+       let rafId = null;
+       card.addEventListener('pointermove', (e) => {
+         if (e.pointerType !== 'mouse' || rafId) return;
+         const clientX = e.clientX, clientY = e.clientY;
+         rafId = requestAnimationFrame(() => {
+           rafId = null;
+           const rect = card.getBoundingClientRect();
+           if (!rect.width) return;
+           const px = (clientX - rect.left) / rect.width;
+           const py = (clientY - rect.top) / rect.height;
+           const rotateY = (px - 0.5) * 2 * MAX_TILT;
+           const rotateX = (0.5 - py) * 2 * MAX_TILT;
+           card.classList.add('tilt-active');
+           card.style.transition = 'transform 0.08s ease-out, background 0.15s ease';
+           card.style.setProperty('--gx', (px * 100) + '%');
+           card.style.setProperty('--gy', (py * 100) + '%');
+           card.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale(1.03)`;
+         });
+       });
+       card.addEventListener('pointerleave', () => {
+         card.classList.remove('tilt-active');
+         card.style.transition = 'transform 0.45s cubic-bezier(.22, 1, .36, 1), background 0.15s ease';
+         card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) scale(1)';
+       });
+     });
+   } else {
+     let scrollRafId = null;
+     function updateScrollTilt() {
+       scrollRafId = null;
+       const viewportCenter = window.innerHeight / 2;
+       projects.forEach(card => {
+         if (!card.classList.contains('tilt-ready') || card.style.display === 'none') return;
+         const rect = card.getBoundingClientRect();
+         if (!rect.height || rect.bottom < 0 || rect.top > window.innerHeight) return;
+         const cardCenter = rect.top + rect.height / 2;
+         const progress = Math.max(-1, Math.min(1, (cardCenter - viewportCenter) / viewportCenter));
+         const rotateX = progress * MAX_SCROLL_TILT;
+         card.classList.add('scroll-tilt');
+         card.style.transition = 'transform 0.15s ease-out';
+         card.style.setProperty('--gx', '50%');
+         card.style.setProperty('--gy', (50 - progress * 35) + '%');
+         card.style.transform = `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg)`;
+       });
+     }
+     requestScrollTilt = function () {
+       if (!scrollRafId) scrollRafId = requestAnimationFrame(updateScrollTilt);
+     };
+     window.addEventListener('scroll', requestScrollTilt, { passive: true });
+     window.addEventListener('resize', requestScrollTilt);
+     buttons.forEach(btn => btn.addEventListener('click', () => setTimeout(requestScrollTilt, 60)));
+     requestScrollTilt();
+   }
+ })();
 
 });
   </script>
