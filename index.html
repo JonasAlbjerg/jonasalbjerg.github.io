@@ -178,25 +178,21 @@ html[data-cursor="chrome"] { --cursor-url: url('images/mousecursor/Chrome_cursor
 html[data-cursor="illustrator"] { --cursor-url: url('images/mousecursor/Illustrator_cursor.png'); --pointer-url: url('images/mousecursor/Illustrator_pointer.png'); }
 
 .cursor-picker {
+  position: relative;
   max-width: 34rem;
-  margin: 0 auto 2rem;
+  margin: 0 auto 1.5rem;
   width: calc(100% - 3rem);
-  background: rgba(255, 255, 255, 0.92);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 2rem;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-  padding: 0.85rem 1rem 1rem;
+  padding: 0.25rem 0.5rem 0.5rem;
   text-align: center;
+  animation: heroFadeInUp 700ms ease-out 2150ms backwards;
 }
 .cursor-picker-label {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #8a5a12;
-  margin-bottom: 0.6rem;
+  color: #ffffff;
+  margin-bottom: 0.45rem;
 }
 .cursor-picker-row {
   display: flex;
@@ -206,14 +202,15 @@ html[data-cursor="illustrator"] { --cursor-url: url('images/mousecursor/Illustra
 .cursor-option {
   flex: 1;
   border: 2px solid transparent;
-  background: rgba(33, 107, 124, 0.07);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
   border-radius: 1.1rem;
-  padding: 0.55rem 0.1rem 0.45rem;
+  padding: 0.4rem 0.1rem 0.35rem;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 .cursor-option img {
-  width: 2.4rem;
-  height: 2.4rem;
+  width: 2rem;
+  height: 2rem;
   object-fit: contain;
   display: block;
   margin: 0 auto;
@@ -244,8 +241,43 @@ html[data-cursor="illustrator"] { --cursor-url: url('images/mousecursor/Illustra
 .cursor-option.bouncing img {
   animation: cursorBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+.cursor-reset {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.cursor-reset img {
+  width: 1.15rem;
+  height: 1.15rem;
+  object-fit: contain;
+  pointer-events: none;
+}
+.cursor-reset:focus-visible {
+  outline: 3px solid #ff8c00;
+  outline-offset: 2px;
+}
+@keyframes cursorResetBounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.15); }
+  62% { transform: scale(1.28); }
+  82% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+.cursor-reset.bouncing img {
+  animation: cursorResetBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
 @media (prefers-reduced-motion: reduce) {
-  .cursor-option.bouncing img { animation: none; }
+  .cursor-option.bouncing img, .cursor-reset.bouncing img { animation: none; }
+  .cursor-picker { animation: none; }
 }
 
 /* Globale links og knapper */
@@ -1943,6 +1975,7 @@ footer.footer::before {
   <!-- Cursor-vælger: skift musedesign på hele sitet -->
   <div class="cursor-picker" role="group" aria-label="Vælg cursor">
     <div class="cursor-picker-label">Vælg din cursor</div>
+    <button type="button" class="cursor-reset" id="cursor-reset" aria-label="Nulstil til den originale cursor" title="Nulstil cursor"><img src="images/mousecursor/mouse32x32.png" alt="" loading="lazy"></button>
     <div class="cursor-picker-row">
       <button type="button" class="cursor-option" data-cursor-design="patrick" aria-pressed="false" aria-label="Vælg Patrick cursor"><img src="images/mousecursor/Patrick_cursor.png" alt="" loading="lazy"><span>Patrick</span></button>
       <button type="button" class="cursor-option" data-cursor-design="thanos" aria-pressed="false" aria-label="Vælg Thanos cursor"><img src="images/mousecursor/Thanos_cursor.png" alt="" loading="lazy"><span>Thanos</span></button>
@@ -3907,6 +3940,20 @@ setFilter(DEFAULT_FILTER);
         try { localStorage.setItem('cursor-design', design); } catch (e) {}
       });
     });
+    var reset = document.getElementById('cursor-reset');
+    if (reset) {
+      reset.addEventListener('click', function () {
+        document.documentElement.removeAttribute('data-cursor');
+        options.forEach(function (option) {
+          option.classList.remove('active');
+          option.setAttribute('aria-pressed', 'false');
+        });
+        reset.classList.remove('bouncing');
+        void reset.offsetWidth;
+        reset.classList.add('bouncing');
+        try { localStorage.removeItem('cursor-design'); } catch (e) {}
+      });
+    }
     try {
       var saved = localStorage.getItem('cursor-design');
       if (saved) applyCursor(saved, false);
