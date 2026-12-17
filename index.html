@@ -94,7 +94,7 @@ body {
   font-family: "Special Gothic Expanded One", sans-serif;
   line-height: 1.6;
   background-color: #216b7c;
-  cursor: url(images/mousecursor/mouse32x32.png) 0 0, auto;
+  cursor: var(--cursor-url, url(images/mousecursor/mouse32x32.png)) 0 0, auto;
   margin: 0;
   padding: 0;
   width: 100%;
@@ -166,7 +166,86 @@ video,
 .accordion-header, 
 .footer-col img:hover, 
 .footer-text img:hover {
-  cursor: url('images/mousecursor/hand32x32.png') 0 0, pointer;
+  cursor: var(--pointer-url, url('images/mousecursor/hand32x32.png')) 0 0, pointer;
+}
+
+
+/* Cursor-vælger under hero-banneret */
+html[data-cursor="patrick"] { --cursor-url: url('images/mousecursor/Patrick_cursor.png'); --pointer-url: url('images/mousecursor/Patrick_pointer.png'); }
+html[data-cursor="thanos"] { --cursor-url: url('images/mousecursor/Thanos_cursor.png'); --pointer-url: url('images/mousecursor/Thanos_pointer.png'); }
+html[data-cursor="mickey"] { --cursor-url: url('images/mousecursor/Mickey_cursor.png'); --pointer-url: url('images/mousecursor/Mickey_pointer.png'); }
+html[data-cursor="chrome"] { --cursor-url: url('images/mousecursor/Chrome_cursor.png'); --pointer-url: url('images/mousecursor/Chrome_pointer.png'); }
+html[data-cursor="illustrator"] { --cursor-url: url('images/mousecursor/Illustrator_cursor.png'); --pointer-url: url('images/mousecursor/Illustrator_pointer.png'); }
+
+.cursor-picker {
+  max-width: 34rem;
+  margin: 0 auto 2rem;
+  width: calc(100% - 3rem);
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 2rem;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  padding: 0.85rem 1rem 1rem;
+  text-align: center;
+}
+.cursor-picker-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a5a12;
+  margin-bottom: 0.6rem;
+}
+.cursor-picker-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.cursor-option {
+  flex: 1;
+  border: 2px solid transparent;
+  background: rgba(33, 107, 124, 0.07);
+  border-radius: 1.1rem;
+  padding: 0.55rem 0.1rem 0.45rem;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.cursor-option img {
+  width: 2.4rem;
+  height: 2.4rem;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  pointer-events: none;
+}
+.cursor-option span {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+  color: #33565f;
+}
+.cursor-option.active {
+  border-color: #ff6f00;
+  background: rgba(255, 111, 0, 0.13);
+}
+.cursor-option:focus-visible {
+  outline: 3px solid #ff8c00;
+  outline-offset: 2px;
+}
+@keyframes cursorBounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.15); }
+  62% { transform: scale(1.28); }
+  82% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+.cursor-option.bouncing img {
+  animation: cursorBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-option.bouncing img { animation: none; }
 }
 
 /* Globale links og knapper */
@@ -1859,6 +1938,19 @@ footer.footer::before {
     </div>
   </section>
 
+
+
+  <!-- Cursor-vælger: skift musedesign på hele sitet -->
+  <div class="cursor-picker" role="group" aria-label="Vælg cursor">
+    <div class="cursor-picker-label">Vælg din cursor</div>
+    <div class="cursor-picker-row">
+      <button type="button" class="cursor-option" data-cursor-design="patrick" aria-pressed="false" aria-label="Vælg Patrick cursor"><img src="images/mousecursor/Patrick_cursor.png" alt="" loading="lazy"><span>Patrick</span></button>
+      <button type="button" class="cursor-option" data-cursor-design="thanos" aria-pressed="false" aria-label="Vælg Thanos cursor"><img src="images/mousecursor/Thanos_cursor.png" alt="" loading="lazy"><span>Thanos</span></button>
+      <button type="button" class="cursor-option" data-cursor-design="mickey" aria-pressed="false" aria-label="Vælg Mickey cursor"><img src="images/mousecursor/Mickey_cursor.png" alt="" loading="lazy"><span>Mickey</span></button>
+      <button type="button" class="cursor-option" data-cursor-design="chrome" aria-pressed="false" aria-label="Vælg Chrome cursor"><img src="images/mousecursor/Chrome_cursor.png" alt="" loading="lazy"><span>Chrome</span></button>
+      <button type="button" class="cursor-option" data-cursor-design="illustrator" aria-pressed="false" aria-label="Vælg Illustrator cursor"><img src="images/mousecursor/Illustrator_cursor.png" alt="" loading="lazy"><span>Illustrator</span></button>
+    </div>
+  </div>
 
 <!-- skills sektion med kompetencer -->
 <div class="marquee-wrapper">
@@ -3790,5 +3882,36 @@ setFilter(DEFAULT_FILTER);
 </script>
 
 
+
+  <!-- Cursor-vælger: gem valget og bounce ved skift -->
+  <script>
+  (function () {
+    var options = document.querySelectorAll('.cursor-option');
+    function applyCursor(design, bounce) {
+      document.documentElement.setAttribute('data-cursor', design);
+      options.forEach(function (option) {
+        var isActive = option.getAttribute('data-cursor-design') === design;
+        option.classList.toggle('active', isActive);
+        option.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        if (isActive && bounce) {
+          option.classList.remove('bouncing');
+          void option.offsetWidth;
+          option.classList.add('bouncing');
+        }
+      });
+    }
+    options.forEach(function (option) {
+      option.addEventListener('click', function () {
+        var design = option.getAttribute('data-cursor-design');
+        applyCursor(design, true);
+        try { localStorage.setItem('cursor-design', design); } catch (e) {}
+      });
+    });
+    try {
+      var saved = localStorage.getItem('cursor-design');
+      if (saved) applyCursor(saved, false);
+    } catch (e) {}
+  })();
+  </script>
 </body>
 </html>
