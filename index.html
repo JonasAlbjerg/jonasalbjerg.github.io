@@ -225,7 +225,7 @@ html[data-cursor="illustrator"] { --cursor-url: url('images/mousecursor/Illustra
 }
 .cursor-option.active {
   border-color: #ff6f00;
-  background: rgba(255, 111, 0, 0.13);
+  background: #ffffff;
 }
 .cursor-option:focus-visible {
   outline: 3px solid #ff8c00;
@@ -278,6 +278,9 @@ html[data-cursor="illustrator"] { --cursor-url: url('images/mousecursor/Illustra
 @media (prefers-reduced-motion: reduce) {
   .cursor-option.bouncing img, .cursor-reset.bouncing img { animation: none; }
   .cursor-picker { animation: none; }
+}
+@media (max-width: 1024px) {
+  .cursor-picker { display: none; }
 }
 
 /* Globale links og knapper */
