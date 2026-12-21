@@ -285,6 +285,21 @@ html[data-cursor="illustrator"] { --cursor-url: url('images/mousecursor/Illustra
   .cursor-picker { display: none; }
 }
 
+/* Orange linje, Jonas titter frem bag i footeren (kun mobil/tablet i portræt) */
+.footer-peek-line {
+  display: none;
+}
+@media (max-width: 1024px) and (orientation: portrait) {
+  .footer-peek-line {
+    display: block;
+    height: 4px;
+    border: none;
+    margin: 0;
+    background: linear-gradient(to right, #ff6f00, #ff8c00);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  }
+}
+
 /* Globale links og knapper */
 a {
   text-decoration: none;
@@ -3451,6 +3466,7 @@ footer.footer::before {
     <p>&copy; 2026 - Jonas Hartmann Albjerg.</p>
     <div><img src="images/logoer/logo.svg" alt="logo"></div>
     <a href="#hero"><img src="images/kontakt/jonas_footer.webp" alt="Jonas" title="Vil du tilbage til toppen?"></a>
+    <hr class="footer-peek-line" aria-hidden="true">
   </div>
 </footer>
 
