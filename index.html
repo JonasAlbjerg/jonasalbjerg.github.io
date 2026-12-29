@@ -719,13 +719,63 @@ nav.nav-hidden {
   color: #ff8c00;
 }
 
+
+/* Hero-teksturer: ydelsesord skifter baggrundstekstur ved hover/tryk */
+.hero { position: relative; }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+.hero[data-texture="video"]::before {
+  background-image: url("https://www.transparenttextures.com/patterns/cream-pixels.png");
+  opacity: 0.55;
+}
+.hero[data-texture="web"]::before {
+  background-image: url("https://www.transparenttextures.com/patterns/basketball.png");
+  opacity: 0.55;
+}
+.hero[data-texture="ai"]::before {
+  background-image: url("https://www.transparenttextures.com/patterns/skulls.png");
+  opacity: 0.55;
+}
+.hero-left, .hero-right { position: relative; z-index: 1; }
+.hero-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  animation: heroFadeInUp 700ms cubic-bezier(.22, 1, .36, 1) 1980ms backwards;
+}
+.hero-word {
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  background: rgba(0, 0, 0, 0.14);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.hero-word.active {
+  background: #fff;
+  color: #e65100;
+  transform: translateY(-2px);
+}
+
 /* Ingen indgangsanimationer ved reduceret bevægelse */
 @media (prefers-reduced-motion: reduce) {
   .hero,
   .hero img,
   #hero-title,
   #hero-subtitle,
-  .hero-button {
+  .hero-button, .hero-words {
     animation: none;
   }
 }
@@ -2014,6 +2064,11 @@ footer.footer::before {
     <div class="hero-right">
       <h1 id="hero-title">JONAS ALBJERG</h1>
       <h2 id="hero-subtitle">DIGITALE LØSNINGER OG KREATIVE PROJEKTER</h2>
+      <div class="hero-words" role="group" aria-label="Ydelser">
+        <button type="button" class="hero-word" data-texture="video">Videoproduktion</button>
+        <button type="button" class="hero-word" data-texture="web">Webdesign</button>
+        <button type="button" class="hero-word" data-texture="ai">AI-automatisering</button>
+      </div>
       <br>
       <button class="hero-button" onclick="location.href='#projekter'">VIL DU SE?</button>
     </div>
@@ -4008,6 +4063,29 @@ setFilter(DEFAULT_FILTER);
       var saved = localStorage.getItem('cursor-design');
       if (saved) applyCursor(saved, false);
     } catch (e) {}
+  })();
+  </script>
+
+  <!-- Hero-teksturer: skift baggrund ved hover/tryk på ydelsesord -->
+  <script>
+  (function () {
+    var hero = document.getElementById('hero');
+    var words = document.querySelectorAll('.hero-word');
+    if (!hero || !words.length) return;
+    function show(word) {
+      hero.setAttribute('data-texture', word.getAttribute('data-texture'));
+      words.forEach(function (w) { w.classList.toggle('active', w === word); });
+    }
+    function hide() {
+      hero.removeAttribute('data-texture');
+      words.forEach(function (w) { w.classList.remove('active'); });
+    }
+    words.forEach(function (word) {
+      word.addEventListener('mouseenter', function () { show(word); });
+      word.addEventListener('focus', function () { show(word); });
+      word.addEventListener('click', function () { show(word); });
+    });
+    hero.addEventListener('mouseleave', hide);
   })();
   </script>
 </body>
