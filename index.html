@@ -769,6 +769,12 @@ nav.nav-hidden {
   transform: translateY(-2px);
 }
 
+
+@media (max-width: 768px) {
+  .hero-words { flex-wrap: nowrap; gap: 0.35rem; justify-content: center; }
+  .hero-word { font-size: 0.62rem; padding: 0.4rem 0.5rem; white-space: nowrap; }
+}
+
 /* Ingen indgangsanimationer ved reduceret bevægelse */
 @media (prefers-reduced-motion: reduce) {
   .hero,
